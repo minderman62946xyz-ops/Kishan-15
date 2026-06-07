@@ -1,0 +1,823 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinu Ki Magical Love Adventure 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP (GreenSock) for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #0f051d;
+            color: #fff;
+            user-select: none;
+        }
+        .romantic-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Custom Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(236, 72, 153, 0.2);
+        }
+        /* Liquid Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            animation: pulse 12s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1) translate(0px, 0px); }
+            50% { transform: scale(1.2) translate(50px, -50px); }
+            100% { transform: scale(0.9) translate(-30px, 40px); }
+        }
+        /* Infinite Scrolling Dancing Text */
+        .dancing-text {
+            animation: dance 2s ease-in-out infinite alternate;
+            display: inline-block;
+        }
+        @keyframes dance {
+            0% { transform: translateY(0) rotate(-3deg); }
+            100% { transform: translateY(-10px) rotate(3deg); }
+        }
+        /* Heartbeat Glow */
+        .heartbeat-glow {
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 10px rgba(236, 72, 153, 0.6); }
+            50% { transform: scale(1.08); text-shadow: 0 0 25px rgba(236, 72, 153, 0.9), 0 0 40px rgba(244, 63, 94, 0.6); }
+        }
+        /* Custom Scrollbar for Love Scroll Chamber */
+        .scroll-chamber::-webkit-scrollbar {
+            width: 8px;
+        }
+        .scroll-chamber::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .scroll-chamber::-webkit-scrollbar-thumb {
+            background: rgba(236, 72, 153, 0.5);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between overflow-hidden">
+
+    <!-- Interactive BG Blobs -->
+    <div class="blob w-72 h-72 bg-pink-600 opacity-30 top-10 left-[-10%]"></div>
+    <div class="blob w-96 h-96 bg-purple-800 opacity-25 bottom-10 right-[-15%]" style="animation-delay: 3s;"></div>
+    <div class="blob w-80 h-80 bg-red-500 opacity-20 top-1/2 left-1/3" style="animation-delay: 6s;"></div>
+
+    <!-- Background Music Audio (Uses standard copyright-free romantic track as backup) -->
+    <audio id="loveTheme" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Control Float -->
+    <div class="fixed top-4 right-4 z-50">
+        <button id="musicToggle" class="bg-pink-600/80 hover:bg-pink-600 text-white p-3 rounded-full shadow-lg transition-transform hover:scale-110 active:scale-95 flex items-center justify-center w-12 h-12 glass-card">
+            <i id="musicIcon" class="fa-solid fa-volume-xmark text-lg"></i>
+        </button>
+    </div>
+
+    <!-- HEART SPARKLE PARTICLES CONTAINER -->
+    <div id="particle-container" class="absolute inset-0 pointer-events-none z-40"></div>
+
+    <!-- GAME MAIN INTERACTIVE PORT -->
+    <main class="flex-grow flex items-center justify-center px-4 py-8 z-10 relative">
+
+        <!-- ================= LEVEL 0: FACE ID START ================= -->
+        <section id="lvl-faceid" class="w-full max-w-md glass-card rounded-3xl p-8 text-center transition-all duration-500">
+            <div class="mb-6 relative">
+                <!-- Outer scanning ring -->
+                <div class="w-32 h-32 mx-auto rounded-full border-4 border-dashed border-pink-500 flex items-center justify-center animate-spin" style="animation-duration: 10s;"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <i class="fa-solid fa-face-smile-wink text-5xl text-pink-500 animate-pulse"></i>
+                </div>
+            </div>
+            <h1 class="text-3xl font-extrabold tracking-wide mb-2">Sinu's Device</h1>
+            <p class="text-pink-300 text-sm mb-6">Security Check: Verification Required to Access Kishu's Secret</p>
+            
+            <div class="space-y-4">
+                <button onclick="startScanning()" class="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-full shadow-lg transform transition active:scale-95 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-fingerprint text-xl"></i> Scan Face ID
+                </button>
+            </div>
+
+            <!-- Scanning overlay (hidden initially) -->
+            <div id="scanner-active" class="hidden fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-center p-6">
+                <div class="relative w-64 h-64 mb-8">
+                    <!-- Scanner green grid animation -->
+                    <div class="absolute inset-0 border-4 border-green-500 rounded-3xl overflow-hidden">
+                        <div class="w-full h-1 bg-green-400 absolute top-0 shadow-[0_0_15px_#22c55e] animate-bounce" style="animation-duration: 3s;"></div>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i class="fa-solid fa-circle-user text-9xl text-green-500/50"></i>
+                    </div>
+                </div>
+                <h3 id="scan-status" class="text-2xl font-semibold text-green-400 mb-2">Analyzing Face Features...</h3>
+                <p id="scan-detail" class="text-gray-400 text-center max-w-xs">Verifying if this is the world's most gorgeous &amp; nakchadi girl...</p>
+            </div>
+        </section>
+
+        <!-- ================= LEVEL 1: FUNNY INTRO & AVATAR SHOWCASE ================= -->
+        <section id="lvl-intro" class="hidden w-full max-w-md glass-card rounded-3xl p-8 text-center transition-all duration-500">
+            <div class="relative mb-6 group cursor-pointer" id="avatarFrame">
+                <!-- Sparkling border -->
+                <div class="absolute -inset-1.5 bg-gradient-to-r from-pink-600 to-purple-600 rounded-3xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
+                <!-- 3D Parallax Avatar Frame -->
+                <div class="relative bg-black rounded-2xl overflow-hidden shadow-2xl transition-transform duration-300" id="avatarContainer">
+                    <img src="63801.jpg" alt="Kishu and Sinu" class="w-full h-auto object-cover max-h-80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop';">
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-center">
+                        <p class="text-pink-400 font-semibold tracking-wide text-lg romantic-font">Kishu ❤️ Sinu</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="text-3xl font-extrabold text-pink-500 heartbeat-glow mb-2">Sinu Meri Jaan! 😍</h2>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                Verification Successful! You are officially recognized as <strong class="text-pink-400">Kishu's entire universe</strong>. Aaj tumhare liye ek anokha romantic adventure taiyaar kiya hai. Ready ho?
+            </p>
+
+            <button onclick="nextLevel(2)" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-3.5 px-8 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95 flex items-center justify-center gap-2 mx-auto">
+                Chalo Shuru Karein! <i class="fa-solid fa-circle-chevron-right"></i>
+            </button>
+        </section>
+
+        <!-- ================= LEVEL 2: BEST FRIEND DAY SPECIAL ================= -->
+        <section id="lvl-bfday" class="hidden w-full max-w-md glass-card rounded-3xl p-8 text-center transition-all duration-500">
+            <div class="w-20 h-20 bg-pink-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fa-solid fa-user-group text-4xl text-pink-500 animate-bounce"></i>
+            </div>
+            <span class="bg-pink-500/20 text-pink-300 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Special Celebration</span>
+            <h2 class="text-3xl font-extrabold mt-3 mb-4">Happy Best Friend Day! 🤝❤️</h2>
+            
+            <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                Sinu, humara rishta sabse pehle dosti se shuru hua tha. Aur aaj mujhe behad proud feel hota hai ki <strong class="text-pink-400">mera best friend hi mera life partner</strong> banne ja raha hai! <br><br>
+                Tumse behtar mujhe koi nahi samajh sakta. Dosti se lekar "Future Wife" tak ka ye safar sabse khoobsurat hai.
+            </p>
+
+            <div class="border-t border-white/10 pt-4 mb-6 text-left space-y-2">
+                <div class="flex items-center gap-3 text-pink-300">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Sari badmashi me sath dena ✔️</span>
+                </div>
+                <div class="flex items-center gap-3 text-pink-300">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Har choti baat par ladna ✔️</span>
+                </div>
+                <div class="flex items-center gap-3 text-pink-300">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Ek dusre se beintehaa pyaar karna ✔️</span>
+                </div>
+            </div>
+
+            <button onclick="nextLevel(3)" class="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-3.5 px-8 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95">
+                Next level pe chalo cutie! ✨
+            </button>
+        </section>
+
+        <!-- ================= LEVEL 3: RUNAWAY BUTTON & FUNNY QUIZ ================= -->
+        <section id="lvl-quiz" class="hidden w-full max-w-md glass-card rounded-3xl p-8 text-center transition-all duration-500 relative">
+            <h2 class="text-2xl font-extrabold text-pink-400 mb-4">A Test of Your Heart! 🧐</h2>
+            <p class="text-gray-300 text-sm mb-8 leading-relaxed">
+                Chalo, bina jhoot bole ek seedha sa sawal batao. Tumhara jawaab hi agla darwaza kholega!
+            </p>
+
+            <div class="bg-black/40 rounded-2xl p-5 mb-8 border border-white/5">
+                <p class="text-lg font-bold text-white mb-2">Kya tum Kishu se sach me bohot zyada pyaar karti ho?</p>
+                <p class="text-xs text-pink-300 italic">(Dhyan se select karna... warning de raha hu! 😜)</p>
+            </div>
+
+            <!-- Quiz Option Area -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center relative min-h-[120px]">
+                <!-- Yes Button -->
+                <button onclick="triggerQuizYes()" class="w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white font-extrabold py-3.5 px-10 rounded-full shadow-lg transform transition hover:scale-110 active:scale-95 z-10">
+                    HAAN, BOHOT ZYADA! 😍
+                </button>
+
+                <!-- No Button (The Runaway Button) -->
+                <button id="runawayBtn" class="absolute bg-red-600 text-white font-bold py-3 px-6 rounded-full shadow-md transition-all duration-150 whitespace-nowrap">
+                    Nahi re.. bilkul nahi! 😜
+                </button>
+            </div>
+
+            <p id="quiz-message" class="text-pink-300 text-sm mt-6 font-semibold min-h-[24px]"></p>
+        </section>
+
+        <!-- ================= LEVEL 4: INFINITE SCROLL ZONE ================= -->
+        <section id="lvl-scroll" class="hidden w-full max-w-lg glass-card rounded-3xl p-6 text-center transition-all duration-500">
+            <h2 class="text-2xl font-extrabold text-pink-400 mb-2">Endless Love Generator 💋</h2>
+            <p class="text-gray-300 text-xs mb-4">Niche diye gaye box me scroll karke dekho, Kishu ka pyaar tumhare liye kabhi khatam nahi ho sakta!</p>
+
+            <!-- Scroll Chamber -->
+            <div id="scrollChamber" class="scroll-chamber h-80 overflow-y-auto bg-black/50 border border-pink-500/20 rounded-2xl p-4 flex flex-col items-center space-y-4">
+                <!-- Initial items -->
+                <div class="text-pink-400 font-bold text-lg dancing-text">I Love You meri Jaan my Sinu, ummmm ♥️💋🫂</div>
+                <div class="text-purple-400 font-bold text-base dancing-text" style="animation-delay: 0.3s;">I Love You meri Jaan my Sinu, ummmm ♥️💋🫂</div>
+                <div class="text-red-400 font-bold text-lg dancing-text" style="animation-delay: 0.6s;">I Love You meri Jaan my Sinu, ummmm ♥️💋🫂</div>
+                <div class="text-pink-300 font-bold text-sm dancing-text" style="animation-delay: 0.9s;">I Love You meri Jaan my Sinu, ummmm ♥️💋🫂</div>
+            </div>
+
+            <p class="text-pink-300/60 text-xs mt-3 animate-pulse">👇 Keep scrolling inside the box... down and down! 👇</p>
+
+            <button onclick="nextLevel(5)" class="mt-6 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-3.5 px-8 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95">
+                Chalo agle level par! ❤️
+            </button>
+        </section>
+
+        <!-- ================= LEVEL 5: LOVE METER TAP CHALLENGE ================= -->
+        <section id="lvl-tapgame" class="hidden w-full max-w-md glass-card rounded-3xl p-8 text-center transition-all duration-500">
+            <h2 class="text-2xl font-extrabold text-pink-400 mb-2">Charge The Love Meter! ⚡❤️</h2>
+            <p class="text-gray-300 text-xs mb-6">Tum dono ke avatars ko zor se tap karo aur love energy ko 100% tak pahunchao!</p>
+
+            <!-- The Target -->
+            <div onclick="tapLoveMeter(event)" class="relative w-44 h-44 mx-auto mb-6 bg-pink-600/10 rounded-full flex items-center justify-center border-4 border-dashed border-pink-500/40 cursor-pointer hover:scale-105 active:scale-95 transition-transform">
+                <span class="absolute inset-0 flex items-center justify-center text-7xl select-none">👩‍❤️‍👨</span>
+                <!-- Floating tap instruction -->
+                <div class="absolute -top-3 bg-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider animate-bounce">TAP ME!</div>
+            </div>
+
+            <!-- Love Meter Progress -->
+            <div class="w-full bg-black/40 rounded-full h-6 border border-white/10 p-1 mb-3">
+                <div id="loveProgress" class="bg-gradient-to-r from-pink-500 to-red-500 h-full rounded-full w-[10%] transition-all duration-150"></div>
+            </div>
+            
+            <div class="flex justify-between text-xs text-gray-400 font-bold px-1">
+                <span>0% FRIENDS</span>
+                <span id="meterPercent" class="text-pink-400 text-sm">10%</span>
+                <span>100% SOULMATES</span>
+            </div>
+
+            <p id="tap-message" class="text-pink-300 text-sm mt-6 min-h-[24px] font-semibold"></p>
+        </section>
+
+        <!-- ================= LEVEL 6: GRAND FINALE PROPOSAL ================= -->
+        <section id="lvl-proposal" class="hidden w-full max-w-lg glass-card rounded-3xl p-8 text-center transition-all duration-500 relative overflow-hidden">
+            <!-- Fullscreen fireworks target canvas -->
+            <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+            <div class="relative z-10">
+                <span class="bg-yellow-500/20 text-yellow-300 text-xs px-4 py-1.5 rounded-full font-extrabold uppercase tracking-widest border border-yellow-500/30 animate-pulse">The Ultimate Proposal 💍</span>
+                
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-red-500 to-yellow-400 heartbeat-glow mt-6 mb-2">
+                    Future Wife Sinu 💍
+                </h1>
+                <p class="text-xl romantic-font text-pink-300 mb-6">"Humara pyaar sabse anokha aur sacha hai..."</p>
+
+                <!-- Glowing Avatar Frame -->
+                <div class="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-4 border-yellow-400 shadow-[0_0_30px_#eab308] group">
+                    <img src="63801.jpg" alt="Our Love" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop';">
+                    <div class="absolute inset-0 bg-yellow-500/10 mix-blend-color"></div>
+                </div>
+
+                <div class="bg-black/55 backdrop-blur-md rounded-2xl p-6 mb-8 text-left border border-white/10 space-y-4 max-h-60 overflow-y-auto">
+                    <p class="text-gray-200 text-sm leading-relaxed">
+                        Meri pyaari Sinu Jaan, <br>
+                        Humari dosti se lekar aaj tak ka safar meri life ka sabse bada tohfa hai. Kal humara **Best Friend Day** hai, aur main yeh clear karna chahta hu ki tum na sirf meri sabse achi dost ho, balki meri puri duniya ho. 
+                    </p>
+                    <p class="text-gray-200 text-sm leading-relaxed">
+                        Main tumse beintehaan pyaar karta hu aur apni poori life tumhare sath haste-muskurate hue aur ladte-jhagadte hue bitana chahta hu. Kya tum hamesha ke liye meri **Future Wife** bankar mere sath rahogi? ❤️💍
+                    </p>
+                    <p class="text-right text-pink-400 font-bold romantic-font text-lg">- Tumhara Kishu 😘</p>
+                </div>
+
+                <!-- Celebratory Interactive Buttons -->
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <button onclick="triggerSurprise('chocolates')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95 flex items-center gap-2">
+                        🍫 Give Chocolates
+                    </button>
+                    <button onclick="triggerSurprise('fireworks')" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95 flex items-center gap-2">
+                        🎆 Launch Fireworks
+                    </button>
+                    <button onclick="triggerSurprise('kiss')" class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transform transition hover:scale-105 active:scale-95 flex items-center gap-2">
+                        💋 Send Kisses
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 text-xs text-pink-400/50 z-10">
+        Created with extreme love by Kishu for Sinu 💖 Happy Best Friend Day!
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // State management
+        let currentLvl = 0;
+        let loveMeterVal = 10;
+        let customHeartsActive = true;
+
+        // Sound configuration
+        const loveTheme = document.getElementById('loveTheme');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+
+        // Toggle Music Playback
+        musicToggle.addEventListener('click', () => {
+            if (loveTheme.paused) {
+                loveTheme.play().then(() => {
+                    musicIcon.className = "fa-solid fa-volume-high text-lg";
+                }).catch(err => console.log("User gesture needed:", err));
+            } else {
+                loveTheme.pause();
+                musicIcon.className = "fa-solid fa-volume-xmark text-lg";
+            }
+        });
+
+        // Ensure user gestures trigger background music properly on first click/touch
+        document.body.addEventListener('click', function startMusicOnInteraction() {
+            if (loveTheme.paused && musicIcon.className !== "fa-solid fa-volume-xmark text-lg") {
+                loveTheme.play().then(() => {
+                    musicIcon.className = "fa-solid fa-volume-high text-lg";
+                }).catch(() => {});
+            }
+            document.body.removeEventListener('click', startMusicOnInteraction);
+        });
+
+        // Particle generator following touch/move
+        document.addEventListener('mousemove', (e) => {
+            if (!customHeartsActive) return;
+            // Limit rate slightly
+            if (Math.random() > 0.15) return;
+            createHeartParticle(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!customHeartsActive) return;
+            if (Math.random() > 0.15) return;
+            const touch = e.touches[0];
+            createHeartParticle(touch.clientX, touch.clientY);
+        });
+
+        function createHeartParticle(x, y) {
+            const container = document.getElementById('particle-container');
+            const heart = document.createElement('div');
+            
+            const emojis = ['💖', '✨', '❤️', '💝', '😘', '👀'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            heart.innerText = randomEmoji;
+            heart.style.position = 'absolute';
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            heart.style.pointerEvents = 'none';
+            heart.style.fontSize = `${Math.random() * 15 + 15}px`;
+            heart.style.opacity = '1';
+            heart.style.transform = `translate(-50%, -50%) rotate(${Math.random() * 360}deg)`;
+            
+            container.appendChild(heart);
+
+            // Animate using GSAP
+            gsap.to(heart, {
+                y: y - (Math.random() * 100 + 50),
+                x: x + (Math.random() * 80 - 40),
+                opacity: 0,
+                scale: 0.5,
+                duration: Math.random() * 1 + 1,
+                ease: 'power1.out',
+                onComplete: () => heart.remove()
+            });
+        }
+
+        // LEVEL NAVIGATION
+        function nextLevel(levelNum) {
+            // Hide all sections first
+            const sections = document.querySelectorAll('main > section');
+            sections.forEach(sec => {
+                sec.classList.add('hidden');
+                sec.style.opacity = '0';
+            });
+
+            // Target section selection
+            let targetSecId = 'lvl-faceid';
+            if (levelNum === 1) targetSecId = 'lvl-intro';
+            else if (levelNum === 2) targetSecId = 'lvl-bfday';
+            else if (levelNum === 3) targetSecId = 'lvl-quiz';
+            else if (levelNum === 4) targetSecId = 'lvl-scroll';
+            else if (levelNum === 5) targetSecId = 'lvl-tapgame';
+            else if (levelNum === 6) targetSecId = 'lvl-proposal';
+
+            const targetSec = document.getElementById(targetSecId);
+            targetSec.classList.remove('hidden');
+
+            // Trigger beautiful CSS fade-in
+            gsap.to(targetSec, {
+                opacity: 1,
+                duration: 0.6,
+                y: 0,
+                ease: 'power2.out'
+            });
+
+            currentLvl = levelNum;
+
+            // Trigger level-specific setup
+            if (levelNum === 4) {
+                setupInfiniteScroll();
+            } else if (levelNum === 6) {
+                initFireworks();
+            }
+        }
+
+        // LEVEL 0: FACE ID SCANNING ACTIVATE
+        function startScanning() {
+            const scanner = document.getElementById('scanner-active');
+            const statusText = document.getElementById('scan-status');
+            const detailText = document.getElementById('scan-detail');
+            
+            scanner.classList.remove('hidden');
+
+            // Step wise fake analysis
+            setTimeout(() => {
+                statusText.innerText = "Analyzing Face Features...";
+                detailText.innerText = "Processing cute cheeks and beautiful smile structure...";
+            }, 1500);
+
+            setTimeout(() => {
+                statusText.innerText = "Check Complete!";
+                statusText.className = "text-2xl font-semibold text-green-400 mb-2";
+                detailText.innerText = "Sinu detected (100% Beautiful + 200% Nakchadi!) ❤️";
+                // Rain hearts to celebrate detection
+                confetti({
+                    particleCount: 80,
+                    spread: 60,
+                    origin: { y: 0.6 },
+                    colors: ['#ec4899', '#f43f5e', '#a855f7']
+                });
+            }, 3000);
+
+            setTimeout(() => {
+                scanner.classList.add('hidden');
+                nextLevel(1);
+            }, 5000);
+        }
+
+        // LEVEL 3: RUNAWAY QUIZ MECHANICS
+        const runawayBtn = document.getElementById('runawayBtn');
+        const quizMsg = document.getElementById('quiz-message');
+        const responses = [
+            "Are wah! Udhar kyu ja rahi ho? 😉",
+            "Try again! Kishu se hi pyaar karna padega! 💖",
+            "Button hila toh hila, dil kab milega? 😘",
+            "Oops! Choo kar toh dikhao 'No' button! 😜",
+            "This option is permanently locked for Sinu! 😂"
+        ];
+
+        function teleportRunawayButton() {
+            // Calculate a random location inside the screen container boundaries safely
+            const container = document.getElementById('lvl-quiz');
+            const containerRect = container.getBoundingClientRect();
+            
+            // Generate coordinates away from current cursor positions
+            const widthBound = containerRect.width - runawayBtn.offsetWidth - 20;
+            const heightBound = containerRect.height - runawayBtn.offsetHeight - 120; // safe zone top
+
+            const randomX = Math.max(10, Math.random() * widthBound);
+            const randomY = Math.max(100, Math.random() * heightBound);
+
+            gsap.to(runawayBtn, {
+                left: `${randomX}px`,
+                top: `${randomY}px`,
+                scale: Math.max(0.6, Math.random() * 1.1), // gets smaller or changes size funny
+                duration: 0.2,
+                ease: 'power1.out'
+            });
+
+            // Set funny message
+            const randomMsg = responses[Math.floor(Math.random() * responses.length)];
+            quizMsg.innerText = randomMsg;
+        }
+
+        // Runaway button listeners for touch & mouse hover
+        runawayBtn.addEventListener('mouseenter', teleportRunawayButton);
+        runawayBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // prevents dual trigger
+            teleportRunawayButton();
+        });
+
+        function triggerQuizYes() {
+            quizMsg.innerText = "Awww, hume pehle se hi pata tha! Sinu loves Kishu the most! 😘❤️";
+            quizMsg.className = "text-green-400 text-lg font-bold mt-6 animate-bounce";
+            
+            // Shower of confetti hearts
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ['#ff007f', '#ff0000', '#ff66b2']
+            });
+
+            setTimeout(() => {
+                nextLevel(4);
+            }, 2500);
+        }
+
+        // LEVEL 4: INFINITE SCROLL GENERATOR
+        function setupInfiniteScroll() {
+            const chamber = document.getElementById('scrollChamber');
+            const scrollTexts = [
+                "I Love You meri Jaan my Sinu, ummmm ♥️💋🫂",
+                "Kishu ❤️ Sinu Forever & Ever! 👩‍❤️‍👨",
+                "Mera bhookhad pyara golgappa! 😋💝",
+                "Infinite Love for My Future Wife 💍💍",
+                "Sinu + Kishu = Sacha Pyaar 💖",
+                "Best Friends to Soulmates! 🤝💞"
+            ];
+
+            chamber.addEventListener('scroll', () => {
+                // If user scrolls close to bottom, add more love letters
+                if (chamber.scrollHeight - chamber.scrollTop - chamber.clientHeight < 120) {
+                    for(let i=0; i<4; i++) {
+                        const loveNode = document.createElement('div');
+                        const randomText = scrollTexts[Math.floor(Math.random() * scrollTexts.length)];
+                        
+                        // Pick random cute color and scale
+                        const colors = ['text-pink-400', 'text-red-400', 'text-purple-400', 'text-yellow-400', 'text-pink-300', 'text-rose-400'];
+                        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                        
+                        loveNode.className = `${randomColor} font-bold dancing-text text-base md:text-lg`;
+                        loveNode.style.animationDelay = `${Math.random() * 1.5}s`;
+                        loveNode.innerText = randomText;
+                        
+                        chamber.appendChild(loveNode);
+                    }
+                }
+            });
+        }
+
+        // LEVEL 5: LOVE METER TAP GAME
+        const tapMsgArr = [
+            "Keep tapping! Power badhao... 🔥",
+            "Oooh, humara pyaar badh raha hai! 😍",
+            "Masti me rukaawat nahi, tap faster! 🚀",
+            "Sinu aur Kishu, made for each other! 👩‍❤️‍👨",
+            "Almost there! Soulmate status unlocking..."
+        ];
+
+        function tapLoveMeter(event) {
+            loveMeterVal += 8;
+            if (loveMeterVal > 100) loveMeterVal = 100;
+
+            const progress = document.getElementById('loveProgress');
+            const percentText = document.getElementById('meterPercent');
+            const tapMessage = document.getElementById('tap-message');
+
+            progress.style.width = `${loveMeterVal}%`;
+            percentText.innerText = `${loveMeterVal}%`;
+
+            // Display floating emojis at tap location
+            createHeartParticle(event.clientX || window.innerWidth/2, event.clientY || window.innerHeight/2);
+
+            if (loveMeterVal >= 100) {
+                tapMessage.innerText = "MAX ENERGY ACHIEVED! Unlocking the grand portal... 💥❤️";
+                tapMessage.className = "text-green-400 text-lg font-bold mt-6 animate-pulse";
+                
+                // Big celebration
+                confetti({
+                    particleCount: 150,
+                    spread: 80,
+                    origin: { y: 0.6 }
+                });
+
+                setTimeout(() => {
+                    nextLevel(6);
+                }, 2000);
+            } else {
+                const randomTapMsg = tapMsgArr[Math.floor(Math.random() * tapMsgArr.length)];
+                tapMessage.innerText = randomTapMsg;
+            }
+        }
+
+        // LEVEL 6: GRAND FINALE FIREWORKS
+        let canvas, ctx, fireworks = [], particles = [];
+
+        function initFireworks() {
+            canvas = document.getElementById('fireworksCanvas');
+            ctx = canvas.getContext('2d');
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // Start firework spawning loop
+            setInterval(() => {
+                if(currentLvl === 6) {
+                    fireworks.push(new Firework());
+                }
+            }, 800);
+
+            requestAnimationFrame(animateFireworks);
+            
+            // Continuous custom heart drops
+            setInterval(() => {
+                if(currentLvl === 6) {
+                    confetti({
+                        particleCount: 4,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#ec4899', '#f43f5e']
+                    });
+                    confetti({
+                        particleCount: 4,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#ec4899', '#f43f5e']
+                    });
+                }
+            }, 1000);
+        }
+
+        function resizeCanvas() {
+            if(canvas) {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+            }
+        }
+
+        // Firework object logic
+        class Firework {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.targetY = Math.random() * (canvas.height * 0.5) + 50;
+                this.speed = Math.random() * 3 + 3;
+                this.color = `hsl(${Math.random() * 360}, 100%, 65%)`;
+                this.angle = Math.atan2(this.targetY - this.y, this.x - this.x);
+            }
+
+            update() {
+                this.y -= this.speed;
+                if (this.y <= this.targetY) {
+                    this.explode();
+                    return false;
+                }
+                return true;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            explode() {
+                const count = 30;
+                for (let i = 0; i < count; i++) {
+                    particles.push(new FireworkParticle(this.x, this.y, this.color));
+                }
+            }
+        }
+
+        class FireworkParticle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 1;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.015;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.05; // gravity
+                this.alpha -= this.decay;
+                return this.alpha > 0;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function animateFireworks() {
+            if(currentLvl !== 6) return;
+            ctx.fillStyle = 'rgba(15, 5, 29, 0.2)'; // transparent fade effect
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            fireworks = fireworks.filter(f => {
+                const active = f.update();
+                if (active) f.draw();
+                return active;
+            });
+
+            particles = particles.filter(p => {
+                const active = p.update();
+                if (active) p.draw();
+                return active;
+            });
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        // TRIGGER ROMANTIC CELEBRATIONS
+        function triggerSurprise(type) {
+            if (type === 'chocolates') {
+                confetti({
+                    particleCount: 100,
+                    spread: 80,
+                    scalar: 2,
+                    flat: true,
+                    colors: ['#78350f', '#f59e0b', '#d97706']
+                });
+                // Dynamic funny floating notice
+                showFloatingEmojiNotice("🍫 Sweet Chocolates Delivered to My Sweet Sinu!");
+            } else if (type === 'fireworks') {
+                confetti({
+                    particleCount: 150,
+                    spread: 120,
+                    colors: ['#ff0055', '#00ffcc', '#ffcc00', '#ff00ff']
+                });
+                showFloatingEmojiNotice("🎆 Pure Magical Fireworks Sparkled in Sinu's Honor!");
+            } else if (type === 'kiss') {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    colors: ['#f43f5e', '#ec4899', '#fda4af']
+                });
+                showFloatingEmojiNotice("💋 Sent 1000 Virtual Sweet Kisses to meri Sinu!");
+            }
+        }
+
+        function showFloatingEmojiNotice(text) {
+            const notice = document.createElement('div');
+            notice.className = "fixed bottom-16 inset-x-4 max-w-sm mx-auto bg-pink-600 text-white font-bold py-3 px-6 rounded-2xl shadow-2xl z-50 text-center animate-bounce border border-pink-400";
+            notice.innerText = text;
+            document.body.appendChild(notice);
+            setTimeout(() => {
+                gsap.to(notice, {
+                    opacity: 0,
+                    y: -50,
+                    duration: 0.8,
+                    onComplete: () => notice.remove()
+                });
+            }, 3000);
+        }
+
+        // 3D Parallax effect for Avatar container in Intro Level
+        const avatarFrame = document.getElementById('avatarFrame');
+        const avatarContainer = document.getElementById('avatarContainer');
+
+        if(avatarFrame && avatarContainer) {
+            avatarFrame.addEventListener('mousemove', (e) => {
+                const rect = avatarFrame.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width/2;
+                const y = e.clientY - rect.top - rect.height/2;
+                
+                // Tilt card based on cursor
+                gsap.to(avatarContainer, {
+                    rotateY: x * 0.15,
+                    rotateX: -y * 0.15,
+                    scale: 1.03,
+                    duration: 0.3,
+                    ease: 'power1.out'
+                });
+            });
+
+            avatarFrame.addEventListener('mouseleave', () => {
+                gsap.to(avatarContainer, {
+                    rotateY: 0,
+                    rotateX: 0,
+                    scale: 1,
+                    duration: 0.5,
+                    ease: 'power1.out'
+                });
+            });
+        }
+    </script>
+</body>
+</html>
+
+```
